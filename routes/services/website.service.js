@@ -56,7 +56,7 @@ async function classificarAnfitriao(hostname) {
 const anfitriaoSeguro = async (hostname) => (await classificarAnfitriao(hostname)) === 'seguro';
 
 // ---------- descarregar a página (com limites) ----------
-async function descarregar(urlInicial) {
+async function descarregar(urlInicial, maxBytes = MAX_BYTES) {
     let url = urlInicial;
     for (let salto = 0; salto <= MAX_REDIRECCOES; salto++) {
         const u = new URL(url);
@@ -80,7 +80,7 @@ async function descarregar(urlInicial) {
             const leitor = resposta.body.getReader();
             const decoder = new TextDecoder('utf-8', { fatal: false });
             let lidos = 0;
-            while (lidos < MAX_BYTES) {
+            while (lidos < maxBytes) {
                 const { done, value } = await leitor.read();
                 if (done) break;
                 lidos += value.length;

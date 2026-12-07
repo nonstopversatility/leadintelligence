@@ -121,7 +121,7 @@ const envolver = (html) => `<div style="font-family:Arial,Helvetica,sans-serif;f
 
 // Monta a mensagem (função pura, testável sem enviar nada).
 // Com "html": envia HTML limpo + a versão em texto simples (multipart). Sem "html": só texto simples.
-function montarMensagem({ para, assunto, corpo, html, nomeRemetente, respostaPara }) {
+function montarMensagem({ para, assunto, corpo, html, modelo, nomeRemetente, respostaPara }) {
     const remetente = process.env.SMTP_USER || 'teste@exemplo.com';
     const nome = umaLinha(process.env.SMTP_NOME || nomeRemetente || 'Non Stop Versatility').replace(/["<>]/g, '');
     const limpo = html ? sanitizar(html, { imagens: true }) : '';
@@ -130,9 +130,10 @@ function montarMensagem({ para, assunto, corpo, html, nomeRemetente, respostaPar
         from: `"${nome}" <${remetente}>`,
         to: umaLinha(para),
         subject: umaLinha(assunto).slice(0, 150),
-        text: limpo ? htmlParaTexto(limpo) : String(corpo || ''),
-        html: limpo ? envolver(comCid) : undefined,
-        attachments: anexos.length ? anexos : undefined,
+        // "modelo" é um email desenhado no próprio servidor (ex.: o diagnóstico): vai tal como está. Nunca passar aqui HTML vindo de fora.
+        text: modelo ? modelo.texto : limpo ? htmlParaTexto(limpo) : String(corpo || ''),
+        html: modelo ? modelo.html : limpo ? envolver(comCid) : undefined,
+        attachments: modelo ? modelo.anexos : anexos.length ? anexos : undefined,
         replyTo: respostaPara ? umaLinha(respostaPara) : undefined,
         headers: { 'List-Unsubscribe': `<mailto:${remetente}?subject=remove>` }    // pedido de remoção em um clique
     };
