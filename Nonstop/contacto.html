@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fale Connosco | Nonstop Versatility</title>
+  <meta name="description" content="Fale com a Nonstop Versatility por formulário, WhatsApp ou numa reunião gratuita de 30 minutos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="contacto.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="contentor topo__linha">
+    <a class="logo" href="index.html">Nonstop<span>.</span></a>
+
+    <div class="linguas" role="group" aria-label="Língua" translate="no">
+      <button type="button" data-lingua="pt" lang="pt-PT" aria-pressed="true">PT</button>
+      <button type="button" data-lingua="es" lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lingua="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Principal">
+      <div class="grupo">
+        <a href="index.html">Início</a>
+        <button type="button" aria-expanded="false" aria-label="Ver secções da página inicial"></button>
+        <div class="submenu">
+          <a href="index.html#reuniao">Marcar reunião</a>
+          <a href="index.html#servicos">O que fazemos</a>
+          <a href="index.html#trabalhos">Projetos em destaque</a>
+          <a href="index.html#depoimentos">Testemunhos</a>
+          <a href="index.html#diagnostico">Desafios que resolvemos</a>
+        </div>
+      </div>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="portefolio.html">Portefólio</a>
+      <a href="diagnostico.html">Diagnóstico Gratuito</a>
+      <a class="menu__contacto" href="contacto.html" aria-current="page">Fale Connosco</a>
+    </nav>
+  </div>
+</header>
+
+  <main id="inicio">
+    <section class="contentor contacto-capa">
+      <p class="sobretitulo">Fale Connosco</p>
+      <h1>Como prefere <em>falar connosco?</em></h1>
+      <p>Escolha a opção que lhe dá mais jeito. Estamos deste lado.</p>
+      <div class="escolha" role="tablist" aria-label="Forma de contacto">
+        <button type="button" role="tab" id="separador-formulario" aria-controls="formulario" aria-selected="true">
+          <span class="escolha__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg></span>
+          <strong>Formulário</strong>
+          <small>Escreva-nos com calma</small>
+        </button>
+        <button type="button" role="tab" id="separador-whatsapp" aria-controls="whatsapp" aria-selected="false" tabindex="-1">
+          <span class="escolha__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.200A8.500 8.500 0 1 1 8.400 18.700z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.500-2-1-1 .8c-1-.4-1.900-1.300-2.300-2.300l.8-1-1-2z"/></svg></span>
+          <strong>WhatsApp</strong>
+          <small>Conversa direta</small>
+        </button>
+        <button type="button" role="tab" id="separador-reuniao" aria-controls="reuniao" aria-selected="false" tabindex="-1">
+          <span class="escolha__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span>
+          <strong>Reunião</strong>
+          <small>30 minutos, grátis</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="contentor painel" id="formulario" role="tabpanel" aria-labelledby="separador-formulario">
+      <div class="caixa">
+        <form class="formulario" novalidate>
+          <div class="campos">
+            <label>Nome<input name="nome" autocomplete="name" maxlength="80" required></label>
+            <label>Email<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
+            <label><span>Telefone <small>(opcional)</small></span><input name="telefone" type="tel" autocomplete="tel" maxlength="30"></label>
+            <label>Assunto<select name="assunto">
+              <option value="Informação geral">Informação geral</option>
+              <option value="Branding">Branding</option>
+              <option value="Redes sociais">Redes sociais</option>
+              <option value="Websites">Websites</option>
+              <option value="Pitch deck">Pitch deck</option>
+              <option value="Marketing de influência">Marketing de influência</option>
+            </select></label>
+            <label class="campos__largo">Mensagem<textarea name="mensagem" rows="5" maxlength="3000" required></textarea></label>
+          </div>
+          <input class="armadilha" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="botao botao--escuro" type="submit">Enviar mensagem</button>
+          <p class="formulario__estado" role="status"></p>
+          <p class="formulario__nota">Usamos os seus dados apenas para responder ao seu contacto. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
+        </form>
+        <div class="enviado" hidden tabindex="-1">
+          <span class="enviado__visto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></span>
+          <h2>Mensagem enviada!</h2>
+          <p>Obrigado. Respondemos para <strong></strong> assim que possível.</p>
+          <button class="botao botao--linha" type="button">Enviar outra mensagem</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contentor painel" id="whatsapp" role="tabpanel" aria-labelledby="separador-whatsapp" hidden>
+      <div class="caixa conversa">
+        <div class="conversa__topo">
+          <img src="images/foguetao.webp" alt="" width="985" height="1016">
+          <p><strong>Nonstop Versatility</strong><span>+351 936 514 919</span></p>
+        </div>
+        <div class="conversa__corpo">
+          <p class="balao">Olá! Sobre o que quer falar connosco?</p>
+          <div class="temas" role="group" aria-label="Tema">
+            <button type="button" aria-pressed="false">Branding</button>
+            <button type="button" aria-pressed="false">Redes sociais</button>
+            <button type="button" aria-pressed="false">Websites</button>
+            <button type="button" aria-pressed="false">Pitch deck</button>
+            <button type="button" aria-pressed="false">Marketing de influência</button>
+          </div>
+          <p class="balao balao--meu" aria-live="polite">Olá! Gostava de falar convosco.</p>
+        </div>
+        <a class="botao conversa__abrir" href="https://wa.me/351936514919?text=Ol%C3%A1!%20Gostava%20de%20falar%20convosco." target="_blank" rel="noopener">Abrir no WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="contentor painel" id="reuniao" role="tabpanel" aria-labelledby="separador-reuniao" hidden>
+      <div class="caixa-agenda">
+      <div class="agenda">
+        <span class="agenda__bolha agenda__bolha--1" aria-hidden="true"></span>
+        <span class="agenda__bolha agenda__bolha--2" aria-hidden="true"></span>
+        <span class="agenda__selo agenda__selo--relogio" aria-hidden="true"><i></i></span>
+        <span class="agenda__selo agenda__selo--tempo" aria-hidden="true">30 min</span>
+
+        <div class="agenda__cartao">
+          <iframe class="agenda__google" data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0zJct3gRmpPkaxP23KM_c1Tt2uorZ_AZu2aKiynGxK8d6FHB9lSc6omUSwwuntGiKhfeXwB8Rx?gv=true" title="Marcar uma reunião no Google Calendar" loading="lazy"></iframe>
+          <a class="agenda__abrir" href="https://calendar.app.google/imj5MCcjR9ZQuA1r6" target="_blank" rel="noopener">Abrir o calendário numa nova janela</a>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+<footer class="rodape">
+  <div class="contentor">
+    <div class="rodape__linha">
+      <div class="rodape__marca">
+        <img src="images/foguetao.webp" alt="" width="985" height="1016" loading="lazy">
+        <a class="logo" href="index.html" aria-label="Nonstop Versatility - Início">Nonstop<span>.</span></a>
+      </div>
+
+      <nav class="rodape__ligacoes" aria-label="Rodapé">
+        <a href="sobre.html">Sobre nós</a>
+        <a href="contacto.html">Fale Connosco</a>
+        <a href="privacidade.html">Política de privacidade</a>
+      </nav>
+
+      <div class="rodape__redes">
+        <span>Siga-nos:</span>
+        <a href="https://www.instagram.com/nonstop_versatility/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" class="cheio"/></svg>
+        </a>
+        <a href="https://dribbble.com/Nonstop-Versatility" target="_blank" rel="noopener" aria-label="Dribbble">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.2 3.4c4 4.6 6.7 10 8 17M2.8 10.4c6.2.2 11.800-1 15.600-4.900M5.5 18.9c3.200-4.8 8.8-7.600 15.9-5.800"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/nonstop-versatility" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cheio" d="M4.8 2.500h14.400a2.3 2.3 0 0 1 2.3 2.3v14.400a2.3 2.3 0 0 1-2.3 2.3H4.8a2.3 2.3 0 0 1-2.3-2.3V4.800a2.3 2.3 0 0 1 2.3-2.3zM5.600 9.700v8.700h2.7V9.700zM7 5.600a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm3.300 4.1v8.700H13v-4.600c0-1.2.5-2 1.600-2s1.4.8 1.4 2v4.600h2.700v-5.200c0-2.4-1.1-3.700-3.200-3.700-1.200 0-2.100.6-2.500 1.300V9.700z"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="rodape__direitos">© 2027 Nonstop Versatility, Portugal. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+  <a class="subir" href="#inicio" aria-label="Voltar ao topo">↑</a>
+
+  <script src="i18n-textos.js"></script>
+  <script src="i18n.js"></script>
+  <script src="cookies.js"></script>
+  <script src="script.js"></script>
+  <script src="contacto.js"></script>
+</body>
+</html>

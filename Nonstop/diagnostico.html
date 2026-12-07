@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnóstico gratuito | Nonstop Versatility</title>
+  <meta name="description" content="Descubra em poucos minutos o que melhorar no seu website e na sua marca, e quanto custa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="diagnostico.css">
+</head>
+<body>
+
+<header class="topo">
+  <div class="contentor topo__linha">
+    <a class="logo" href="index.html">Nonstop<span>.</span></a>
+
+    <div class="linguas" role="group" aria-label="Língua" translate="no">
+      <button type="button" data-lingua="pt" lang="pt-PT" aria-pressed="true">PT</button>
+      <button type="button" data-lingua="es" lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lingua="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <span></span><span></span>
+    </button>
+
+    <nav class="menu" id="menu" aria-label="Principal">
+      <div class="grupo">
+        <a href="index.html">Início</a>
+        <button type="button" aria-expanded="false" aria-label="Ver secções da página inicial"></button>
+        <div class="submenu">
+          <a href="index.html#reuniao">Marcar reunião</a>
+          <a href="index.html#servicos">O que fazemos</a>
+          <a href="index.html#trabalhos">Projetos em destaque</a>
+          <a href="index.html#depoimentos">Testemunhos</a>
+          <a href="index.html#diagnostico">Desafios que resolvemos</a>
+        </div>
+      </div>
+      <a href="sobre.html">Sobre Nós</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="portefolio.html">Portefólio</a>
+      <a href="diagnostico.html" aria-current="page">Diagnóstico Gratuito</a>
+      <a class="menu__contacto" href="contacto.html">Fale Connosco</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio" class="diag">
+  <section class="contentor capa-d">
+    <p class="sobre">Diagnóstico gratuito</p>
+    <h1>O que está a travar o <span>seu crescimento?</span></h1>
+    <p>Diga-nos o seu website e o que procura. Em poucos minutos mostramos o que melhorar e quanto custa.</p>
+  </section>
+
+  <form class="contentor assistente" novalidate>
+    <div class="progresso" aria-hidden="true"><i></i></div>
+
+    <fieldset class="passo" data-passo="1">
+      <legend>Qual é o seu website?</legend>
+      <input type="text" name="website" inputmode="url" autocomplete="url" placeholder="www.asuaempresa.pt" aria-label="Endereço do website" maxlength="200">
+      <p class="ajuda">Ainda não tem website? Escreva só o nome da marca.</p>
+      <input type="text" name="marca" autocomplete="organization" placeholder="Nome da marca" aria-label="Nome da marca" maxlength="80">
+      <div class="passo__acoes"><button type="button" class="botao botao--escuro" data-seguinte>Continuar</button></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="2" hidden>
+      <legend>O que procura?</legend>
+      <p class="ajuda">Escolha um ou mais serviços.</p>
+      <div class="opcoes">
+          <label class="opcao"><input type="checkbox" name="servicos" value="branding"><span><b>Branding</b><small>Marca, logótipo e identidade</small></span></label>
+          <label class="opcao"><input type="checkbox" name="servicos" value="redes"><span><b>Redes sociais</b><small>Conteúdos e crescimento</small></span></label>
+          <label class="opcao"><input type="checkbox" name="servicos" value="web"><span><b>Website</b><small>Visitas que viram contactos</small></span></label>
+          <label class="opcao"><input type="checkbox" name="servicos" value="pitch"><span><b>Pitch deck</b><small>Apresentar a investidores e clientes</small></span></label>
+          <label class="opcao"><input type="checkbox" name="servicos" value="influencia"><span><b>Influência</b><small>Campanhas com criadores</small></span></label>
+      </div>
+      <div class="passo__acoes"><button type="button" class="voltar" data-anterior>Voltar</button><button type="button" class="botao botao--escuro" data-seguinte>Continuar</button></div>
+    </fieldset>
+
+    <fieldset class="passo" data-passo="3" hidden>
+      <legend>Só mais umas perguntas</legend>
+      <div class="perguntas"></div>
+      <div class="passo__acoes"><button type="button" class="voltar" data-anterior>Voltar</button><button type="submit" class="botao botao--escuro">Ver o meu diagnóstico</button></div>
+    </fieldset>
+
+    <p class="aviso" role="alert" hidden></p>
+  </form>
+
+  <section class="contentor analise" aria-live="polite" hidden>
+    <div class="radar" aria-hidden="true"><i></i><i></i><img src="images/foguetao.webp" alt=""></div>
+    <p class="analise__fase">A abrir o website…</p>
+  </section>
+
+  <section class="contentor relatorio" tabindex="-1" hidden>
+    <div class="topo-r">
+      <div class="anel"><b></b><small>de 100</small></div>
+      <div>
+        <p class="sobre r-marca"></p>
+        <h2 class="r-titulo"></h2>
+        <p class="r-resumo"></p>
+        <p class="r-aviso aviso" hidden></p>
+      </div>
+    </div>
+    <div class="areas"></div>
+
+    <div class="bloco b-medido">
+      <h3>O que medimos no website</h3>
+      <ul class="medido"></ul>
+    </div>
+
+    <div class="bloco b-accoes">
+      <h3>O que fazer a seguir</h3>
+      <ol class="accoes"></ol>
+    </div>
+
+    <div class="bloco b-ideias">
+      <h3>Ideias para a sua marca</h3>
+      <div class="ideias"></div>
+      <p class="ajuda">Sugestões geradas por inteligência artificial a partir do seu diagnóstico.</p>
+    </div>
+
+    <div class="bloco custos">
+      <div class="custos__info">
+        <h3>Quanto custa</h3>
+        <ul class="precos"></ul>
+        <p class="total"></p>
+        <p class="ajuda">Valores indicativos, sem impostos. O preço final segue numa proposta depois de conhecermos o projeto.</p>
+        <a class="marcar" href="https://calendar.app.google/imj5MCcjR9ZQuA1r6" target="_blank" rel="noopener">Agendar reunião gratuita</a>
+      </div>
+      <div class="custos__cena" aria-hidden="true">
+        <div class="agenda3d">
+          <div class="agenda3d__topo"><span></span><span></span><b>A sua reunião</b></div>
+          <div class="agenda3d__dias"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="escolhido"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <img class="agenda3d__foguetao" src="images/foguetao.webp" alt="">
+        <span class="selo selo--tempo">30 min</span>
+        <span class="selo selo--gratis">Grátis e sem compromisso</span>
+        <span class="esfera esfera--1"></span><span class="esfera esfera--2"></span>
+      </div>
+    </div>
+
+    <div class="bloco enviar">
+      <h3>Receba este diagnóstico no seu email</h3>
+      <form class="enviar__form" novalidate>
+        <input type="email" name="email" autocomplete="email" placeholder="o.seu@email.pt" aria-label="O seu email" maxlength="120" required>
+        <button type="submit" class="botao botao--escuro">Enviar relatório</button>
+      </form>
+      <p class="ajuda enviar__estado" role="status">Usamos o email para enviar o relatório e a nossa equipa poderá contactá-lo sobre ele. <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
+      <div class="enviado" role="status" tabindex="-1" hidden>
+        <span class="enviado__visto" aria-hidden="true">✓</span>
+        <b>Relatório enviado!</b>
+        <p>Foi para <strong class="enviado__email"></strong>.<br>Se não o vir, procure no lixo eletrónico.</p>
+        <button type="button" class="voltar enviado__outro">Enviar para outro email</button>
+      </div>
+    </div>
+
+    <p class="outro"><button type="button" class="recomecar">Fazer outro diagnóstico</button></p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="contentor">
+    <div class="rodape__linha">
+      <div class="rodape__marca">
+        <img src="images/foguetao.webp" alt="" width="985" height="1016" loading="lazy">
+        <a class="logo" href="index.html" aria-label="Nonstop Versatility - Início">Nonstop<span>.</span></a>
+      </div>
+
+      <nav class="rodape__ligacoes" aria-label="Rodapé">
+        <a href="sobre.html">Sobre nós</a>
+        <a href="contacto.html">Fale Connosco</a>
+        <a href="privacidade.html">Política de privacidade</a>
+      </nav>
+
+      <div class="rodape__redes">
+        <span>Siga-nos:</span>
+        <a href="https://www.instagram.com/nonstop_versatility/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" class="cheio"/></svg>
+        </a>
+        <a href="https://dribbble.com/Nonstop-Versatility" target="_blank" rel="noopener" aria-label="Dribbble">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.2 3.4c4 4.6 6.7 10 8 17M2.8 10.4c6.2.2 11.800-1 15.600-4.900M5.5 18.9c3.200-4.8 8.8-7.600 15.9-5.800"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/nonstop-versatility" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="cheio" d="M4.8 2.500h14.400a2.3 2.3 0 0 1 2.3 2.3v14.400a2.3 2.3 0 0 1-2.3 2.3H4.8a2.3 2.3 0 0 1-2.3-2.3V4.800a2.3 2.3 0 0 1 2.3-2.3zM5.600 9.700v8.700h2.7V9.700zM7 5.600a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm3.300 4.1v8.700H13v-4.600c0-1.2.5-2 1.600-2s1.4.8 1.4 2v4.600h2.700v-5.200c0-2.4-1.1-3.700-3.200-3.700-1.200 0-2.100.6-2.500 1.300V9.700z"/></svg>
+        </a>
+      </div>
+    </div>
+    <p class="rodape__direitos">© 2027 Nonstop Versatility, Portugal. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<a class="subir" href="#inicio" aria-label="Voltar ao topo">↑</a>
+<script src="i18n-textos.js"></script>
+  <script src="i18n.js"></script>
+  <script src="cookies.js"></script>
+  <script src="script.js"></script>
+<script src="diagnostico.js"></script>
+</body>
+</html>

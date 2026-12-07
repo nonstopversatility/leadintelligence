@@ -1,0 +1,85 @@
+/* Página "Sobre Nós" (complementa styles.css) */
+.quem { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; padding-top: 56px; padding-bottom: 72px; }
+.quem__texto h1 { margin-bottom: 22px; }
+.quem__texto > p:not(.sobretitulo) { max-width: 540px; margin-bottom: 14px; }
+.quem .botoes { margin-top: 28px; flex-wrap: wrap; }
+
+/* Cena 3D: o mundo e o foguetão */
+.cena { position: relative; display: grid; place-items: center; min-height: 420px; perspective: 1200px; }
+.cena__tilt { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 6deg)) rotateY(var(--ry, -12deg)); transition: transform .25s ease-out; }
+.mundo { width: 300px; height: 300px; }
+.mundo__globo { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 32% 28%, #e8f7ff, #8bd3fb 24%, var(--ceu) 48%, var(--azul) 72%, var(--noite)); box-shadow: 0 40px 60px -18px rgba(26, 162, 239, .55); }
+.mundo__globo i { position: absolute; inset: 0; border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 50%; animation: girar-mundo 12s linear infinite; }
+.mundo__globo i:nth-child(2) { animation-delay: -4s; }
+.mundo__globo i:nth-child(3) { animation-delay: -8s; }
+.mundo__anel { position: absolute; inset: -46px; border: 2px dashed #9fd6f8; border-radius: 50%; transform: rotateX(72deg) rotateZ(-8deg); }
+.mundo__foguetao { position: absolute; width: 170px; height: auto; right: -54px; top: -48px; transform: translateZ(60px); filter: drop-shadow(0 20px 22px rgba(26, 162, 239, .45)); animation: flutuar 6s ease-in-out infinite; }
+.chip { position: absolute; z-index: 3; padding: 9px 16px; border-radius: 999px; background: var(--branco); color: var(--noite); font-size: .82rem; font-weight: 600; white-space: nowrap; box-shadow: 0 14px 26px rgba(26, 162, 239, .35); animation: flutuar 5s ease-in-out infinite; }
+.chip--1 { left: -40px; top: 18%; }
+.chip--2 { right: -44px; top: 56%; animation-delay: -1.7s; }
+.chip--3 { left: -10px; bottom: -10px; animation-delay: -3.4s; }
+@keyframes girar-mundo { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+
+/* Missão e visão */
+.rumo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.rumo__cartao { padding: 40px; border-radius: 28px; background: var(--suave); border: 1px solid var(--borda); }
+.rumo__cartao h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.rumo__cartao--escuro { background: linear-gradient(130deg, var(--noite), var(--azul)); border-color: transparent; color: var(--branco); box-shadow: 0 24px 44px -16px rgba(26, 162, 239, .55); }
+.rumo__cartao--escuro h2 { color: var(--branco); }
+
+.bloco { padding-top: 96px; text-align: center; }
+.bloco h2 { margin-inline: auto; }
+
+/* Valores */
+.valores { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 40px; text-align: left; }
+.valor { flex: 0 1 calc((100% - 40px) / 3); padding: 28px; border-radius: 24px; border: 1px solid var(--borda); box-shadow: 0 12px 34px rgba(26, 162, 239, .1); }
+.js .valor.aparece.visto:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(26, 162, 239, .28); }
+.valor__icone { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px; border-radius: 16px; background: linear-gradient(140deg, var(--ceu), var(--azul)); box-shadow: 0 12px 20px rgba(26, 162, 239, .4); }
+.valor__icone svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.valor h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.valor p { font-size: .92rem; }
+
+/* Processo */
+.processo { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+.processo li { position: relative; }
+.processo li:not(:last-child)::after { content: ""; position: absolute; top: 25px; left: calc(50% + 40px); width: calc(100% - 60px); border-top: 2px dashed #b9e2fb; }
+.processo span { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 16px; border-radius: 50%; background: var(--noite); color: var(--branco); font-weight: 700; box-shadow: 0 12px 22px rgba(26, 162, 239, .45); }
+.processo h3 { font-size: 1.05rem; margin-bottom: 8px; }
+.processo p { font-size: .9rem; }
+
+/* Equipa */
+#equipa { padding-bottom: 96px; }
+.equipa { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 860px; margin: 40px auto 0; }
+.pessoa { padding: 28px 18px; border-radius: 24px; border: 1px solid var(--borda); box-shadow: 0 12px 34px rgba(26, 162, 239, .1); }
+.js .pessoa.aparece.visto:hover { transform: translateY(-6px); box-shadow: 0 22px 40px rgba(26, 162, 239, .28); }
+.pessoa__foto { width: 128px; height: 128px; margin: 0 auto 16px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #d6efff 55%, #a9dcfa); }
+.pessoa__foto img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .3s; }
+.pessoa:hover img { scale: 1.08; }
+.pessoa h3 { font-size: 1.05rem; }
+.pessoa p { font-size: .85rem; line-height: 1.45; margin-top: 4px; }
+
+@media (max-width: 960px) {
+  .quem { grid-template-columns: 1fr; gap: 24px; }
+  .valor { flex-basis: calc((100% - 20px) / 2); }
+  .processo { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+  .processo li::after { display: none; }
+}
+@media (max-width: 680px) {
+  .quem { padding-top: 32px; padding-bottom: 48px; }
+  .cena { min-height: 380px; overflow: hidden; }
+  .cena__tilt { --rx: 0deg !important; --ry: 0deg !important; }
+  .mundo { width: 220px; height: 220px; flex-shrink: 0; }
+  .mundo__anel { inset: -34px; }
+  .mundo__foguetao { width: 130px; right: -40px; }
+  .chip--1 { left: -28px; }
+  .chip--2 { right: -30px; }
+  .rumo { grid-template-columns: 1fr; }
+  .rumo__cartao { padding: 28px; }
+  .bloco { padding-top: 64px; }
+  .valor { flex-basis: 100%; }
+  .processo { grid-template-columns: 1fr; }
+  .equipa { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pessoa { padding: 20px 10px; }
+  .pessoa__foto { width: 96px; height: 96px; }
+  #equipa { padding-bottom: 64px; }
+}

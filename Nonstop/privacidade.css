@@ -1,0 +1,22 @@
+/* Política de privacidade (complementa styles.css) */
+.legal { max-width: 820px; padding-top: 56px; padding-bottom: 88px; overflow-wrap: anywhere; }
+.legal h1 { margin-bottom: 8px; }
+.legal__data { font-size: .85rem; color: #8486a6; margin-bottom: 28px; }
+.legal__indice { margin-bottom: 36px; padding: 16px 22px; border: 1px solid var(--borda); border-radius: 18px; background: var(--suave); }
+.legal__indice summary { cursor: pointer; font-weight: 600; color: var(--noite); }
+.legal__indice ol { columns: 2; column-gap: 40px; margin-top: 12px; padding-left: 20px; font-size: .9rem; }
+.legal__indice li { break-inside: avoid; margin-bottom: 4px; }
+.legal__indice a:hover { color: var(--violeta); }
+.legal h2 { font-size: 1.35rem; margin: 44px 0 14px; }
+.legal h3 { font-size: 1.02rem; margin: 24px 0 8px; }
+.legal p { margin-bottom: 12px; font-size: .96rem; }
+.legal ul { margin: 0 0 16px; padding-left: 22px; font-size: .96rem; }
+.legal li::marker { color: var(--ceu); }
+.legal li { margin-bottom: 4px; }
+.legal strong { color: var(--noite); }
+.legal p a, .legal ul a { color: var(--azul); }
+
+@media (max-width: 680px) {
+  .legal { padding-top: 32px; }
+  .legal__indice ol { columns: 1; }
+}

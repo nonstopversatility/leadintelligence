@@ -1,0 +1,73 @@
+/* Página "Fale Connosco" (complementa styles.css) */
+.contacto-capa { text-align: center; padding-top: 56px; }
+.contacto-capa h1 { margin-bottom: 14px; }
+
+.escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 720px; margin: 36px auto 0; }
+.escolha button { display: grid; justify-items: center; gap: 4px; padding: 22px 12px; border-radius: 22px; border: 2px solid var(--borda); background: var(--branco); color: var(--texto); transition: translate .2s, border-color .2s, box-shadow .2s, background-color .2s; }
+.escolha button:hover { translate: 0 -4px; border-color: var(--ceu); }
+.escolha button[aria-selected="true"] { border-color: var(--ceu); background: var(--suave); box-shadow: 0 18px 32px -10px rgba(26, 162, 239, .5); }
+.escolha strong { color: var(--noite); font-size: 1rem; }
+.escolha small { font-size: .78rem; line-height: 1.4; }
+.escolha__icone { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 8px; border-radius: 16px; background: var(--suave); color: var(--azul); transition: rotate .25s, background-color .2s; }
+.escolha__icone svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.escolha button[aria-selected="true"] .escolha__icone { background: linear-gradient(140deg, var(--ceu), var(--azul)); color: var(--branco); rotate: -8deg; box-shadow: 0 12px 20px rgba(26, 162, 239, .45); }
+
+.painel { padding-top: 40px; padding-bottom: 88px; animation: abrir-painel .4s ease; }
+.painel[hidden] { display: none; }
+@keyframes abrir-painel { from { opacity: 0; translate: 0 16px; } }
+.caixa { max-width: 720px; margin: 0 auto; padding: 34px; border-radius: 26px; border: 1.5px solid var(--borda); background: var(--branco); box-shadow: 0 24px 50px rgba(26, 162, 239, .16); }
+
+/* Formulário */
+.campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.campos label { display: grid; gap: 6px; font-size: .88rem; font-weight: 600; color: var(--noite); min-width: 0; }
+.campos label small { font-weight: 400; color: #8486a6; }
+.campos__largo { grid-column: 1 / -1; }
+.campos input, .campos select, .campos textarea { width: 100%; padding: 13px 16px; border: 1.5px solid var(--borda); border-radius: 14px; background: var(--branco); color: var(--noite); font: 400 1rem "Inter", system-ui, sans-serif; transition: border-color .2s, box-shadow .2s; }
+.campos textarea { resize: vertical; }
+.campos input:focus, .campos select:focus, .campos textarea:focus { outline: none; border-color: var(--ceu); box-shadow: 0 0 0 4px rgba(26, 162, 239, .18); }
+.formulario .botao { width: 100%; }
+.formulario .botao:disabled { opacity: .6; cursor: wait; }
+.formulario__estado { margin-top: 12px; text-align: center; font-size: .9rem; font-weight: 600; color: #b3261e; }
+.formulario__estado:empty { display: none; }
+.formulario__nota { margin-top: 14px; text-align: center; font-size: .75rem; color: #8486a6; }
+.formulario__nota a { display: block; text-decoration: underline; }
+.armadilha { position: absolute; left: -9999px; width: 1px; height: 1px; }
+
+.enviado { text-align: center; padding: 24px 0; }
+.enviado[hidden] { display: none; }
+.enviado__visto { display: grid; place-items: center; width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(140deg, var(--ceu), var(--azul)); box-shadow: 0 16px 28px rgba(26, 162, 239, .45); animation: saltar .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.enviado__visto svg { width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.enviado h2 { margin: 0 auto 8px; font-size: 1.5rem; }
+.enviado p { margin-bottom: 22px; overflow-wrap: anywhere; }
+@keyframes saltar { from { scale: 0; } }
+
+/* WhatsApp */
+.conversa { max-width: 480px; padding: 0; overflow: hidden; text-align: center; }
+.conversa__topo { display: flex; align-items: center; gap: 12px; padding: 16px 22px; background: var(--noite); color: var(--branco); text-align: left; }
+.conversa__topo img { width: 44px; height: 44px; object-fit: contain; padding: 4px; border-radius: 50%; background: var(--branco); }
+.conversa__topo strong, .conversa__topo span { display: block; line-height: 1.35; }
+.conversa__topo span { font-size: .8rem; opacity: .8; }
+.conversa__corpo { display: flex; flex-direction: column; gap: 14px; padding: 22px; background: var(--suave); text-align: left; }
+.balao { align-self: flex-start; max-width: 85%; padding: 11px 16px; border-radius: 18px 18px 18px 4px; background: var(--branco); color: var(--noite); font-size: .92rem; box-shadow: 0 8px 18px rgba(26, 162, 239, .15); }
+.balao--meu { align-self: flex-end; border-radius: 18px 18px 4px 18px; background: #dcf8c6; }
+.temas { display: flex; flex-wrap: wrap; gap: 8px; }
+.temas button { padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--borda); background: var(--branco); color: var(--noite); font-size: .82rem; font-weight: 500; transition: .2s; }
+.temas button:hover { border-color: var(--ceu); }
+.temas button[aria-pressed="true"] { background: var(--noite); border-color: var(--noite); color: var(--branco); }
+.conversa__abrir { margin: 20px; background: #128c4a; color: var(--branco); }
+
+/* Reunião */
+.caixa-agenda { max-width: 900px; margin: 0 auto; }
+
+@media (max-width: 680px) {
+  .contacto-capa { padding-top: 32px; }
+  .escolha { gap: 8px; margin-top: 26px; }
+  .escolha button { padding: 14px 4px; border-radius: 18px; }
+  .escolha small { display: none; }
+  .escolha strong { font-size: .85rem; }
+  .escolha__icone { width: 44px; height: 44px; }
+  .painel { padding-top: 28px; padding-bottom: 64px; }
+  #reuniao { padding-top: 56px; padding-inline: 12px; }
+  .caixa:not(.conversa) { padding: 22px 18px; }
+  .campos { grid-template-columns: 1fr; }
+}
